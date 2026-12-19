@@ -11,10 +11,10 @@ Zero and five both fit the proposed contract. Neither is three. Adding a second 
 ## Try the repair
 
 ```sh
-python3 demo/cheese/check.py
+cargo run --locked -- cheese
 ```
 
-[The program](check.py) tests each triple of order, stock and delivery from 0 through 5. It compares acceptance under each contract with the independent requirement that delivery equal the minimum. The stock limit disagrees on 90 of 216 triples. The repaired rule agrees on all 216.
+[The program](../../src/contracts.rs) tests each triple of order, stock and delivery from 0 through 5. It compares acceptance under each contract with the independent requirement that delivery equal the minimum. The stock limit disagrees on 90 of 216 triples. The repaired rule agrees on all 216.
 
 For arbitrary nonnegative integers, consider the two possible orderings of order and stock. In each case only the smaller bound can satisfy both inequalities and the membership condition. This argument explains why the repair works. The script checks only the finite domain.
 

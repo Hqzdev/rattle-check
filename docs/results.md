@@ -10,26 +10,28 @@ Each faulty program has a corrected control. We compare both with a separate cal
 | --- | --- | ---: | ---: | ---: |
 | [Pagination](../examples/pages.ts) | 0–30 records × 1–6 records per page | 186 | 79 | 0 |
 | [Ring cursor](../examples/ring.rs) | All valid positions for capacities 1–16 | 136 | 16 | 0 |
-| [Intervals](../examples/intervals.py) | Ordered pairs of closed intervals over 0–4 | 225 | 30 | 0 |
-| [Queue](../examples/queue.go) | Length 0–10 × drain limit 0–12 | 143 | 120 | 0 |
+| [Intervals](../examples/intervals.rs) | Ordered pairs of closed intervals over 0–4 | 225 | 30 | 0 |
+| [Queue](../examples/queue.rs) | Length 0–10 × drain limit 0–12 | 143 | 120 | 0 |
 
 - **Pagination.** Count page starts in a loop. For zero records, the faulty function still allocates one page. The control uses ceiling division. For sizes 1 through 6 the mismatch counts are 31, 16, 11, 8, 7 and 6. Each denominator is 31.
 - **Ring.** Compare the cursor with an explicit last-slot branch. The faulty guard skips wraparound on equality. The control uses a remainder.
 - **Intervals.** Compare the set of covered integers before and after merging. Merging [0, 2] with [1, 1] loses 2. The control retains the larger endpoint. This oracle checks coverage only.
 - **Queue.** Construct the expected prefix by iteration. A one-element queue with a limit of one should release one item. The candidate releases none. The control takes the bounded slice.
 
-The Rust runner separately compares [take](../examples/limit.rs) with the standard minimum at all 16 pairs drawn from zero, one, two and the maximum u32. The Python contract test checks the logical conditions over a small domain. Neither executes Rattle.
+The Rust runner separately compares [take](../examples/limit.rs) with the standard minimum at all 16 pairs drawn from zero, one, two and the maximum u32. The Rust contract demo checks the logical conditions over a small domain. Neither executes Rattle.
 
-Local tools were Node 24.17.0, rustc 1.96.0, Go 1.26.5 and Python 3.14.7 on macOS arm64. To reproduce, run from the checkout root.
+The original run used Node 24.17.0, rustc 1.96.0, Go 1.26.5 and Python 3.14.7 on macOS arm64. The Rust port now replays the same domains and compares the counts with that record. The CLI separately models the TypeScript pagination source. To reproduce the counts, run from the checkout root.
 
 ```sh
-python3 tests/corpus.py > observed.json
+cargo run --locked --example corpus > observed.json
 diff -u docs/measurements.json observed.json
 ```
 
-The first command compiles in a temporary directory. The second compares the output with the [recorded measurements](measurements.json).
+Cargo places build artifacts under target. The second compares the output with the [recorded measurements](measurements.json).
 
 ## Agent trials
+
+These client observations predate the Rust migration. The earlier helpers have since been replaced. The tests in [tests](../tests) cover the new CLI and packaging.
 
 **One matched prompt pair.** Two new read-only Codex CLI sessions received the same three input files. One project contained the installed skills and prefixed the task with `$invariant-hunter`. The other had no project skills. Both used the client default model with user configuration ignored. The exact model snapshot was unavailable in the event stream.
 

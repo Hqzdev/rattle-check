@@ -24,12 +24,13 @@ For personal use across projects, substitute `-g` for `-p`. Avoid duplicate inst
 ```sh
 git clone https://github.com/Hqzdev/rattle-check.git
 cd rattle-check
-python3 install.py both .
+cargo install --path . --locked
+rattle-check install both .
 ```
 
-The fallback uses Python 3.10+ and the standard library. Choose an existing directory instead of the dot to install elsewhere. Replace `both` with `codex` or `claude` for one client. Append a space-separated subset of skill names to select only those commands.
+Use stable Rust (tested on 1.96) and a C compiler to build the Tree-sitter parsers. Once built, the binary includes all nine skill directories. Neither Python nor Node is needed for this route. You can also install just the executable from GitHub with `cargo install --git https://github.com/Hqzdev/rattle-check.git --locked rattle-check`.
 
-To remove these copies, use the same checkout and parameters with `--remove`. For the example above, run `python3 install.py both . --remove`. A conflict or local change stops removal before any package is deleted.
+Choose an existing project directory instead of the dot to install elsewhere. Replace `both` with `codex` or `claude` for one client. Append skill names to select individual commands. To remove unchanged copies run `rattle-check install both . --remove` with the same version, scope and selection. Keep unrelated packages and local edits. Use the skills CLI for packages it installed.
 
 ## Upgrading from rattle-skills
 

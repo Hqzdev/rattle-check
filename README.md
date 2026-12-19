@@ -21,11 +21,13 @@
   <a href="ROADMAP.md">Roadmap</a>
 </p>
 
-Rattle Check gives **Codex and Claude Code** nine skills for testing rules, reviewing contracts and trying small Rust ports to [Rattle](https://github.com/anthropics/rattle). You can review a rule with just a sentence and a counterexample.
+Rattle Check is a **Rust CLI** for finding counterexamples in Rust and TypeScript. It also ships nine on-demand skills for Codex and Claude Code, a read-only MCP server and an experimental [Rattle](https://github.com/anthropics/rattle) kernel.
 
 ## Quick start
 
-Run this in the project where you want the skills.
+### Agent skills
+
+Run this in the project where you want the skills. The skills and the Rust CLI install separately.
 
 ```sh
 npx skills add Hqzdev/rattle-check -a codex claude-code -s '*' -p -y
@@ -44,6 +46,34 @@ Ada could hand you **zero**. The shop has five pieces, so zero obeys the contrac
 
 Try it again with `/proof-reviewer` in Claude Code. Then [repair the contract](demo/cheese/README.md) and see if you can still find a counterexample.
 
+### Rust CLI
+
+With stable Rust and a C compiler, try the contract exercise without a model account.
+
+```sh
+cargo install --git https://github.com/Hqzdev/rattle-check.git --locked rattle-check
+rattle-check cheese
+```
+
+To try the scanner on the bundled fixtures, run these commands in a checkout.
+
+```sh
+rattle-check scan examples
+rattle-check hunt examples/pages.ts --function pages --rule pages --bound 12
+rattle-check verify examples/limit.rs
+```
+
+The scanner parses source without executing the project. In the examples, it finds the empty extra page and a cursor that fails to wrap. Add a rule above a function to include it in verification.
+
+```rust
+// rattle-check: min 10 5
+pub fn supply(order: u32, stock: u32) -> u32 {
+    if order < stock { order } else { stock }
+}
+```
+
+This checks 66 input pairs. Unmarked functions receive no correctness verdict. See [supported expressions and limits](docs/cli.md), [MCP integration](docs/mcp.md) and [native build instructions](rattle/README.md).
+
 ## Install
 
 Prefer to choose the skills and clients interactively?
@@ -58,7 +88,7 @@ Or install just Scout in Codex.
 npx skills add Hqzdev/rattle-check -a codex -s rattle-scout -p -y
 ```
 
-See [installation and removal](docs/install.md) for Claude Code, global installs, the Python fallback and upgrades from `rattle-skills`.
+See [installation and removal](docs/install.md) for Claude Code, global installs, the Rust installer and upgrades from `rattle-skills`.
 
 ## How it works
 
@@ -86,6 +116,8 @@ Use the name after `$` in Codex or `/` in Claude Code. Each link opens a practic
 
 ## Rust to Rattle
 
+The [native Rattle kernel](rattle/README.md) covers five small arithmetic rules. Its native build is pending. The portable smoke test checks 1,056 rows of arithmetic and wire format using rustc.
+
 Start with the [Rust function](examples/limit.rs) from the cheese example. In a checkout with the skills installed, ask for advice first.
 
 ```text
@@ -105,11 +137,11 @@ Compare the [weak draft](examples/limit.rt) with the [stronger draft](examples/l
 
 In our [pagination example](examples/pages.ts), the implementation adds an empty page whenever the record count divides evenly by the page size. It failed **79 of 186** inputs. The corrected control passed all 186. Both a plain Codex prompt and Invariant Hunter found the same smallest failure in a paired trial.
 
-The [example collection](examples/README.md) also includes a Rust cursor, a Python interval merger and a Go queue. [Reproduce the results](docs/testing.md) or inspect the [measurements](docs/measurements.json) and [agent trials](docs/results.md).
+The [Rust test suite](examples/README.md) also checks a ring cursor, an interval merger and a queue. [Reproduce the results](docs/testing.md) or inspect the [measurements](docs/measurements.json) and [agent trials](docs/results.md).
 
 ## What works today
 
-The installation tests cover both clients. Live trials ran in Codex CLI. Claude Code authentication was unavailable. The Rattle compiler, proof checker and native performance comparison remain untested here. See [current coverage](docs/STATUS.md).
+The installation tests cover both clients. Live Codex CLI trials predate the Rust migration. Claude Code authentication was unavailable. The Rattle compiler, proof checker and native performance comparison remain untested here. See [current coverage](docs/STATUS.md).
 
 Rattle is a research preview. Use trusted examples and a disposable workspace. Read [the safety notes](SECURITY.md) and [upstream assumptions](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md) before relying on a result.
 

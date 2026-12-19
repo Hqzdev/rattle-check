@@ -5,7 +5,7 @@ Use a fresh checkout of Rattle Check. Install the commands in that directory usi
 | Start with | Question | Materials |
 | --- | --- | --- |
 | [Scout](scout/README.md) | Does a tiny function justify a port? | Two use cases for one function |
-| [Hunter](hunter/README.md) | Which overlap loses a point? | Python function and independent oracle |
+| [Hunter](hunter/README.md) | Which overlap loses a point? | Rust function and independent oracle |
 | [Contract Generator](contract/README.md) | What happens at the last slot? | Rust cursor |
 | [Proof Reviewer](cheese/README.md) | Can a shop keep all the cheese? | Exhaustive check on a small domain |
 | [Proof Diff](diff/README.md) | Can a change silently admit a reversal? | Two revisions |

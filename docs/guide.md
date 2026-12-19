@@ -10,7 +10,7 @@ Look for a named property, a reason to keep or change the language and a cheaper
 
 ## Invariant Hunter
 
-`$invariant-hunter Check whether intervals.py preserves the set of covered integers. Use the default implementation.`
+`$invariant-hunter Check whether intervals.rs preserves the set of covered integers. Use fixed=false.`
 
 A containing interval followed by a nested interval can lose the outer endpoint. Ask for an oracle and a reachable witness. Code execution requires a trusted function and an isolated environment. If the agent cannot run it, expect an untested reproduction. Use `static only` to prohibit execution.
 
@@ -48,13 +48,13 @@ Expect one row per property, including the weaker bound and the required minimum
 
 `$rattle-playground Check readiness first. Run the upstream cat example only if the local environment is ready.`
 
-The Python probe reads local prerequisites. With a prepared, trusted upstream checkout the [lab runner](../skills/rattle-playground/scripts/lab.py) invokes the Bazel target, feeds it a line and checks stdout. Run it from the installed skill with `python3 -B scripts/lab.py --trusted-checkout /path/to/rattle/rattle` after changing to its directory. Only use a disposable checkout. Bazel may need network access and disk space. The runner never installs a compiler. Follow the [upstream setup](https://github.com/anthropics/rattle/blob/main/rattle/README.md) for Linux x86-64 with AVX2.
+Run `rattle-check doctor --json` to inspect readiness. With a prepared trusted upstream checkout, `rattle-check playground --trusted-checkout /path/to/rattle/rattle` runs the cat target and checks its stdout. Use a disposable checkout. The [runner](../src/doctor.rs) never installs a compiler. See [host requirements](rattle.md).
 
 ## Rattle Benchmark
 
 `$rattle-benchmark Compare these two trusted binaries on the same input. Check outputs first.`
 
-Give absolute paths to both binaries and a fixed input file. For deterministic stdin/stdout programs run `python3 skills/rattle-benchmark/scripts/paired.py ./rust-program ./rattle-program data.bin` from the repository root. It starts with one reference run, warms up four pairs and records 20 pairs with alternating order. The JSON reports process wall time in milliseconds, including startup, median and inclusive interquartile range. Match compiler settings and check both programs against an independent oracle before interpreting times. The runner detects divergent stdout. It cannot certify host identity, correctness or proof status.
+Give absolute paths to both binaries and a fixed input file. For deterministic stdin/stdout programs run `rattle-check benchmark ./rust-program ./rattle-program data.bin` from the repository root. It starts with one reference run, warms up four pairs and records 20 pairs with alternating order. The JSON reports process wall time in milliseconds, including startup, median and inclusive interquartile range. Match compiler settings and check both programs against an independent oracle before interpreting times. The runner detects divergent stdout. It cannot certify host identity, correctness or proof status.
 
 ## Combining work
 

@@ -1,0 +1,29 @@
+#![dialect(Rattle)]
+
+#[total]
+pub fn lower(a: u32, b: u32) -> u32
+    ensures { result ≤ a }
+    ensures { result ≤ b }
+    ensures { (result ≡ a) ⊎ (result ≡ b) }
+{
+    if a < b { a } else { b }
+}
+
+#[total]
+pub fn upper(a: u32, b: u32) -> u32
+    ensures { a ≤ result }
+    ensures { b ≤ result }
+    ensures { (result ≡ a) ⊎ (result ≡ b) }
+{
+    if a < b { b } else { a }
+}
+
+#[total]
+pub fn advance(cursor: u32, capacity: u32) -> u32
+    requires { cursor < capacity }
+    ensures { result < capacity }
+    ensures { (cursor + 1 ≡ capacity) → (result ≡ 0) }
+    ensures { (cursor + 1 < capacity) → (result ≡ cursor + 1) }
+{
+    if cursor + 1 == capacity { 0 } else { cursor + 1 }
+}

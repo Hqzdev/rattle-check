@@ -8,4 +8,4 @@ A caller may choose any positive capacity and any cursor below it. The next curs
 
 Check a one-slot buffer. The only valid input position is zero. The faulty implementation returns one. Reject any proposed precondition that rules out this call.
 
-[Run the Rust cases](../../tests/ring.rs) · [All exercises](../README.md)
+[Run the Rust cases](../../examples/corpus.rs) · [All exercises](../README.md)

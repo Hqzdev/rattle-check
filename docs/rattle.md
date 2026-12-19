@@ -4,7 +4,7 @@
 
 ## Readiness
 
-Run `python3 probe.py` from a trusted checkout. Check the OS, architecture, AVX2 flag, compiler, GCC and Bazel. A missing flag on a non-Linux host can appear as null. An emulated x86 environment needs separate validation.
+Run `rattle-check doctor --json` from a trusted checkout. Check the OS, architecture, AVX2 flag, compiler, GCC and Bazel. A missing flag on a non-Linux host can appear as null. An emulated x86 environment needs separate validation.
 
 The [upstream build guide](https://github.com/anthropics/rattle/blob/main/rattle/README.md) describes Linux x86-64 with AVX2, memory and disk requirements, rustup and Bazelisk. Confirm the requirements for the exact revision you use. Rattle Check does not download or build a toolchain without a separate request.
 

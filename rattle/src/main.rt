@@ -1,0 +1,30 @@
+#![dialect(Rust)]
+
+mod bounds;
+
+// Independent implementations for the finite wire domain. The Rust side
+// uses div_ceil and a quotient/remainder tie test instead.
+fn pages(records: u32, size: u32) -> u32 {
+    if records == 0 { 0 } else { 1 + (records - 1) / size }
+}
+
+fn percent(score: u32, total: u32) -> u32 {
+    (200 * score + total) / (2 * total)
+}
+
+fn main() {
+    let mut a = 0u32;
+    while a <= 32 {
+        let mut b = 1u32;
+        while b <= 32 {
+            let low = bounds::lower(a, b);
+            let high = bounds::upper(a, b);
+            let count = pages(a, b);
+            let next = if a < b { bounds::advance(a, b) } else { u32::MAX };
+            let pct = if a <= b { percent(a, b) } else { u32::MAX };
+            println!("{a} {b} {low} {high} {count} {next} {pct}");
+            b += 1;
+        }
+        a += 1;
+    }
+}

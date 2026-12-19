@@ -1,17 +1,17 @@
 # Reproduce the checks
 
-From a fresh checkout, use Python 3.10+, Node 24, a Rust compiler supporting the 2021 edition and Go 1.21+. The paired-runner controls assume Unix. Only the package tests require PyYAML.
+Use stable Rust and a C toolchain. The paired command controls assume Unix. From the repository root run the following.
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install PyYAML==6.0.3
-.venv/bin/python -m unittest discover -s tests -v
-python3 tests/corpus.py > observed.json
+cargo fmt --all --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked --all-targets
+cargo run --locked --example corpus > observed.json
 diff -u docs/measurements.json observed.json
-python3 demo/cheese/check.py
+cargo run --locked -- cheese
 ```
 
-A clean diff means the observed counts match the recorded ones. The examples deliberately contain defects. A correct test run catches those defects and accepts the controls. The cheese exercise counts accepted deliveries independently of the four program experiments.
+A clean diff means the Rust replays reproduce the four original counts. The cheese experiment is separate. [CLI tests](../tests/cli.rs) exercise Tree-sitter analysis on the actual TypeScript input and Rust fixtures. [Arithmetic smoke tests](../tests/rattle.rs) compile only the common syntax with rustc. See [native Rattle setup](../rattle/README.md) for the independent build.
 
 ## Client behavior
 

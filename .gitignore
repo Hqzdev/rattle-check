@@ -1,5 +1,10 @@
-__pycache__/
 .DS_Store
-.venv/
 .agents/
 .claude/
+
+/target/
+
+/rattle/upstream
+/rattle/bazel-*
+/rattle/MODULE.bazel.lock
+__pycache__/

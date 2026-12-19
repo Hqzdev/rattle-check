@@ -5,10 +5,10 @@ Choose two trusted binaries that implement the same deterministic stdin/stdout t
 ## Run
 
 ```sh
-python3 skills/rattle-benchmark/scripts/paired.py ./rust-program ./rattle-program data.bin
+rattle-check benchmark ./rust-program ./rattle-program data.bin
 ```
 
-The [runner](../skills/rattle-benchmark/scripts/paired.py) takes one reference output, runs four warm-up pairs, then records twenty pairs in alternating order. A nonzero exit, timeout or stdout disagreement interrupts the run.
+The [Rust runner](../src/bench.rs) takes one reference output, runs four warm-up pairs, then records twenty pairs in alternating order. A nonzero exit, timeout or stdout disagreement interrupts the run.
 
 Each sample covers process startup, input, execution and output collection. The summary reports milliseconds, the median and the difference between inclusive upper and lower quartiles. For a tiny program the operating system can dominate this measurement.
 

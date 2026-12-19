@@ -1,10 +1,10 @@
-#![dialect(Rust)]
+#![dialect(Rattle)]
 
 #[total]
 pub fn take(request: u32, available: u32) -> u32
-    ensures { result <= available }
-    ensures { result <= request }
-    ensures { result ≡ request ∨ result ≡ available }
+    ensures { result ≤ available }
+    ensures { result ≤ request }
+    ensures { (result ≡ request) ⊎ (result ≡ available) }
 {
     if request < available { request } else { available }
 }

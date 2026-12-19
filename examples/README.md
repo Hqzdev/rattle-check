@@ -4,10 +4,10 @@ Each example is small enough to inspect before you run it. The defective version
 
 | Input | Requirement | Independent check |
 | --- | --- | --- |
-| [pages.ts](pages.ts) | Use the fewest pages and no empty page | [Loop over page starts](../tests/pages.ts) |
-| [ring.rs](ring.rs) | Advance one slot with wraparound | [Last-slot branch](../tests/ring.rs) |
-| [intervals.py](intervals.py) | Preserve covered integers | [Set comparison](../tests/corpus.py) |
-| [queue.go](queue.go) | Return the requested prefix, capped at length | [Construct a prefix by iteration](../tests/queue.go) |
+| [pages.ts](pages.ts) | Use the fewest pages and no empty page | [Loop over page starts](../examples/corpus.rs) |
+| [ring.rs](ring.rs) | Advance one slot with wraparound | [Last-slot branch](../examples/corpus.rs) |
+| [intervals.rs](intervals.rs) | Preserve covered integers | [Set comparison](../examples/corpus.rs) |
+| [queue.rs](queue.rs) | Return the requested prefix, capped at length | [Construct a prefix by iteration](../examples/corpus.rs) |
 
 ## Contract exercises
 

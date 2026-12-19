@@ -1,9 +1,9 @@
-#![dialect(Rust)]
+#![dialect(Rattle)]
 
 // Candidate port. See the results document for compiler status.
 #[total]
 pub fn take(request: u32, available: u32) -> u32
-    ensures { result <= available }
+    ensures { result ≤ available }
 {
     if request < available { request } else { available }
 }

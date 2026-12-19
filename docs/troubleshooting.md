@@ -8,13 +8,13 @@ Run `npx skills list` in the directory where you installed. Confirm the selected
 
 Check that the whole package reached the client, including its references, scripts and policy. If the client cannot follow project links, reinstall with the skills CLI's `--copy` flag. Keep only one installation per scope.
 
-## The Python installer refuses removal
+## The Rust installer refuses removal
 
 Inspect the differences in the named package. Preserve any local edits. Use the same version of the installer and the same client selection as the original install. Avoid deleting a shared skills directory.
 
 ## Playground says the host is unavailable
 
-Run `python3 probe.py` and inspect each field. On an unsupported machine you can still use [the review exercises](../demo/README.md). A proof claim must wait for a compatible build.
+Run `rattle-check doctor --json` and inspect each field. On an unsupported machine you can still use [the review exercises](../demo/README.md). A proof claim must wait for a compatible build.
 
 ## A test rejects a modified result
 

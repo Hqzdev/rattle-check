@@ -1,0 +1,42 @@
+[package]
+name = "rattle-check"
+version = "0.2.0"
+edition = "2024"
+license = "MIT"
+description = "Inspect Rust and TypeScript functions and check bounded contracts"
+repository = "https://github.com/Hqzdev/rattle-check"
+autoexamples = false
+default-run = "rattle-check"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+ignore = "0.4"
+include_dir = "0.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+tree-sitter = "0.25"
+tree-sitter-rust = "0.24"
+tree-sitter-typescript = "0.23"
+wait-timeout = "0.2"
+
+[dev-dependencies]
+proptest = "1"
+regex = "1"
+serde_yaml = "0.9"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+
+[[example]]
+name = "corpus"
+path = "examples/corpus.rs"
+
+[[example]]
+name = "vectors"
+path = "examples/vectors.rs"

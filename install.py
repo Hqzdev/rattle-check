@@ -7,15 +7,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SKILLS = ROOT / "skills"
 CLIENTS = {"codex": ".agents", "claude": ".claude"}
-TRANSFER = ("transfer", "check", "review", "contract")
-GUIDES = {
-    "rattle-scout": TRANSFER,
-    "rattle-bridge": TRANSFER,
-    "invariant-hunter": ("check",),
-    "proof-reviewer": ("review",),
-    "proof-diff": ("review",),
-    "contract-generator": ("contract",),
-}
 
 
 class Package:
@@ -49,18 +40,8 @@ class Package:
             if item.is_dir() and (item.name != "agents" or self.client == "codex"):
                 shutil.copytree(item, self.target / item.name, ignore=shutil.ignore_patterns("__pycache__"))
         body = (self.source / "SKILL.md").read_text()
-        body = body.replace("](../../references/", "](references/")
-        body = body.replace("](../../probe.py)", "](scripts/probe.py)")
-        if self.client == "claude":
-            body = body.replace("---\n", "---\ndisable-model-invocation: true\n", 1)
-        for guide in GUIDES.get(self.source.name, ()):
-            folder = self.target / "references"
-            folder.mkdir(exist_ok=True)
-            shutil.copyfile(ROOT / "references" / f"{guide}.md", folder / f"{guide}.md")
-        if self.source.name in ("rattle-playground", "rattle-benchmark"):
-            folder = self.target / "scripts"
-            folder.mkdir(exist_ok=True)
-            shutil.copyfile(ROOT / "probe.py", folder / "probe.py")
+        if self.client == "codex":
+            body = body.replace("disable-model-invocation: true\n", "", 1)
         (self.target / "SKILL.md").write_text(body)
 
 

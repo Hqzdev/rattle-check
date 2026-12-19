@@ -24,6 +24,18 @@ class Installation(unittest.TestCase):
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode == 0, success, result.stderr)
 
+    def test_standalone_sources(self):
+        for entry in (ROOT / "skills").glob("*/SKILL.md"):
+            _, header, _ = entry.read_text().split("---", 2)
+            self.assertIs(yaml.safe_load(header)["disable-model-invocation"], True)
+            for guide in entry.parent.glob("references/*.md"):
+                shared = ROOT / "references" / guide.name
+                if shared.exists():
+                    self.assertEqual(guide.read_bytes(), shared.read_bytes(), str(guide))
+        for name in ("rattle-benchmark", "rattle-playground"):
+            self.assertEqual((ROOT / "skills" / name / "scripts/probe.py").read_bytes(),
+                             (ROOT / "probe.py").read_bytes())
+
     def test_profiles(self):
         self.command()
         self.assertEqual(len(list(self.codex.iterdir())), 9)

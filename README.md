@@ -2,6 +2,24 @@
 
 Nine on-demand skills for **Codex** and **Claude Code**. Assess a possible [Rattle](https://github.com/anthropics/rattle) port, find an input that breaks a rule, or check whether a contract actually states what you need.
 
+## Install
+
+Run this in your project with Node.js and Git installed. It adds all nine skills to **Codex and Claude Code** in the current project.
+
+```sh
+npx skills add Hqzdev/rattle-skills -a codex claude-code -s '*' -p -y
+```
+
+For a single skill in one client, choose the name and agent explicitly.
+
+```sh
+npx skills add Hqzdev/rattle-skills -a codex -s rattle-scout -p -y
+```
+
+Start a fresh session in the project. The [skills CLI](https://github.com/vercel-labs/skills) manages the installed files and lockfile. Omit `-y` to review the selection interactively. See [installation options](docs/guide.md#installation-options) for global use, removal and the Python fallback.
+
+## First review
+
 <img src="./assets/readme/workflow.svg" width="100%" alt="Scout ends with advice. A separate request to port and check can combine Bridge, Hunter and Reviewer.">
 
 **Try a contract review.** A store should supply the smaller of the requested quantity and available stock. Someone replaces that requirement with `output ≤ available`. Would a proof of the new contract be enough?
@@ -12,36 +30,19 @@ Nine on-demand skills for **Codex** and **Claude Code**. Assess a possible [Ratt
 
 The weaker rule admits a function that always returns zero. Proof Reviewer found this witness in a [recorded Codex trial](docs/results.md). You can reproduce the reasoning with [three lines of input](examples/clauses.md) and no Rattle compiler.
 
-## Quick start
-
-Use Python 3.10 or later. The installer uses the standard library and writes only to the project you choose. Try it in a fresh directory.
-
-```sh
-git clone https://github.com/Hqzdev/rattle-skills.git
-cd rattle-skills
-mkdir demo
-cp examples/clauses.md examples/limit.rs examples/pages.ts demo/
-python3 install.py both demo
-cd demo
-```
-
-Open `demo` as a project in a new client session. Enter one of these prompts **in the client**.
+Try the same example directly in either client.
 
 **Codex**
 
 ```text
-$proof-reviewer Review the new guarantee in clauses.md. Give a counterexample if it is too weak.
+$proof-reviewer We must return min(request, stock). Is output <= stock sufficient?
 ```
 
 **Claude Code**
 
 ```text
-/proof-reviewer Review the new guarantee in clauses.md. Give a counterexample if it is too weak.
+/proof-reviewer We must return min(request, stock). Is output <= stock sufficient?
 ```
-
-For one client, replace `both` with `codex` or `claude`. To install just one skill, append its name. The installer builds self-contained packages in `.agents/skills` or `.claude/skills`. Copying the raw source folders skips shared procedures and client settings.
-
-To remove the demo packages from inside `demo`, run `python3 ../install.py both . --remove`. Use the same client and selection you installed. The installer refuses to overwrite existing directories or remove modified packages. Keep your original checkout for removal before upgrading.
 
 ## Choose a command
 

@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: verification-map
 description: "Inventory verification evidence for a bounded module or revision and list exactly which properties remain unsupported."
 ---

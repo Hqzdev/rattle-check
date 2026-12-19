@@ -1,101 +1,122 @@
-# Rattle Skills
+<p align="center">
+  <img src="docs/assets/ada-mouse.png" width="168" alt="Ada, a mouse detective studying a bug on a sheet of paper">
+</p>
 
-Nine on-demand skills for **Codex** and **Claude Code**. Assess a possible [Rattle](https://github.com/anthropics/rattle) port, find an input that breaks a rule, or check whether a contract actually states what you need.
+<h1 align="center">Rattle Check</h1>
+
+<p align="center">
+  <a href="https://github.com/Hqzdev/rattle-check/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/Hqzdev/rattle-check/check.yml?branch=main&amp;label=checks&amp;style=flat&amp;labelColor=252525&amp;color=666666" alt="CI checks"></a>
+  <a href="https://github.com/Hqzdev/rattle-check/stargazers"><img src="https://img.shields.io/github/stars/Hqzdev/rattle-check?style=flat&amp;labelColor=252525&amp;color=666666" alt="GitHub stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-666666?style=flat&amp;labelColor=252525" alt="MIT license"></a>
+</p>
+
+<p align="center">Catch the bug your contract allows.</p>
+<p align="center"><i>“Your contract says I can keep all the cheese.”</i><br>Ada the Mouse</p>
+
+<p align="center">
+  <a href="docs/how-it-works.md">How it works</a> ·
+  <a href="docs/guide.md">Commands</a> ·
+  <a href="demo/README.md">Demos</a> ·
+  <a href="docs/STATUS.md">Status</a> ·
+  <a href="ROADMAP.md">Roadmap</a>
+</p>
+
+Rattle Check gives **Codex and Claude Code** nine skills for testing rules, reviewing contracts and trying small Rust ports to [Rattle](https://github.com/anthropics/rattle). You can review a rule with just a sentence and a counterexample.
+
+## Quick start
+
+Run this in the project where you want the skills.
+
+```sh
+npx skills add Hqzdev/rattle-check -a codex claude-code -s '*' -p -y
+```
+
+Open a fresh session. Ask **Codex** with `$` or **Claude Code** with `/`.
+
+```text
+$proof-reviewer I order 3 pieces of cheese. The shop has 5.
+The rule says to give me the smaller of those quantities.
+The contract only says "never give more than is in stock".
+What incorrect result would still pass?
+```
+
+Ada could hand you **zero**. The shop has five pieces, so zero obeys the contract. The rule requires three. Even a perfect proof of that stock limit would miss the bug.
+
+Try it again with `/proof-reviewer` in Claude Code. Then [repair the contract](demo/cheese/README.md) and see if you can still find a counterexample.
 
 ## Install
 
-Run this in your project with Node.js and Git installed. It adds all nine skills to **Codex and Claude Code** in the current project.
+Prefer to choose the skills and clients interactively?
 
 ```sh
-npx skills add Hqzdev/rattle-skills -a codex claude-code -s '*' -p -y
+npx skills add Hqzdev/rattle-check
 ```
 
-For a single skill in one client, choose the name and agent explicitly.
+Or install just Scout in Codex.
 
 ```sh
-npx skills add Hqzdev/rattle-skills -a codex -s rattle-scout -p -y
+npx skills add Hqzdev/rattle-check -a codex -s rattle-scout -p -y
 ```
 
-Start a fresh session in the project. The [skills CLI](https://github.com/vercel-labs/skills) manages the installed files and lockfile. Omit `-y` to review the selection interactively. See [installation options](docs/guide.md#installation-options) for global use, removal and the Python fallback.
+See [installation and removal](docs/install.md) for Claude Code, global installs, the Python fallback and upgrades from `rattle-skills`.
 
-## First review
+## How it works
 
-<img src="./assets/readme/workflow.svg" width="100%" alt="Scout ends with advice. A separate request to port and check can combine Bridge, Hunter and Reviewer.">
+**Start with a question.** Scout looks at the function, its callers and the cost of checking the rule. It finishes with a recommendation. Even a good candidate stays untouched.
 
-**Try a contract review.** A store should supply the smaller of the requested quantity and available stock. Someone replaces that requirement with `output ≤ available`. Would a proof of the new contract be enough?
+**Choose the next step.** Ask for a port and the agent can draft the function, test its behavior and inspect the contract in one request. You can skip any step. Only the selected command loads, using its bundled procedures.
 
-| Request | Stock | Allowed by the new contract | Required result |
-| ---: | ---: | ---: | ---: |
-| 1 | 1 | **0** | **1** |
+**Read the evidence.** A concrete input can disprove a rule. A passing run only covers the inputs you tested. A proof covers the stated property under its assumptions. The [evidence guide](docs/evidence.md) explains how to tell them apart.
 
-The weaker rule admits a function that always returns zero. Proof Reviewer found this witness in a [recorded Codex trial](docs/results.md). You can reproduce the reasoning with [three lines of input](examples/clauses.md) and no Rattle compiler.
+## Commands
 
-Try the same example directly in either client.
+Use the name after `$` in Codex or `/` in Claude Code. Each link opens a practical exercise.
 
-**Codex**
+| Skill | Use it to |
+| --- | --- |
+| [rattle-scout](demo/scout/README.md) | Decide whether a function is worth porting |
+| [invariant-hunter](demo/hunter/README.md) | Find a valid input that breaks a business rule |
+| [contract-generator](demo/contract/README.md) | Write down what a caller can rely on |
+| [proof-reviewer](demo/cheese/README.md) | Find a wrong answer that a contract admits |
+| [proof-diff](demo/diff/README.md) | Show the guarantee lost in a change |
+| [verification-map](demo/map/README.md) | Locate gaps in a module's evidence |
+| [rattle-bridge](demo/bridge/README.md) | Draft a small Rust function in Rattle |
+| [rattle-playground](demo/playground/README.md) | Check a host and try a trusted example |
+| [rattle-benchmark](demo/benchmark/README.md) | Compare two programs on matching inputs |
+
+## Rust to Rattle
+
+Start with the [Rust function](examples/limit.rs) from the cheese example. In a checkout with the skills installed, ask for advice first.
 
 ```text
-$proof-reviewer We must return min(request, stock). Is output <= stock sufficient?
+$rattle-scout Is examples/limit.rs worth porting for a teaching exercise?
 ```
 
-**Claude Code**
+If you want to see a port, ask for it explicitly.
 
 ```text
-/proof-reviewer We must return min(request, stock). Is output <= stock sufficient?
+$rattle-bridge Draft a Rattle version of take in examples/limit.rs.
+Check zero, ties and maximum values. Review the contract. Leave the source alone.
 ```
 
-## Choose a command
+Compare the [weak draft](examples/limit.rt) with the [stronger draft](examples/limit-strong.rt). Both implementations choose the same quantity. The difference is what each promises to a caller. Neither draft has been checked by the Rattle compiler.
 
-Use `$` in Codex or `/` in Claude Code. Each name links to the procedure. See [worked prompts and limitations](docs/guide.md) for all nine.
+## What the tests found
 
-| Name | Question it answers | Codex CLI trial |
-| --- | --- | --- |
-| [rattle-scout](skills/rattle-scout/SKILL.md) | Is a port worth exploring? | Advice |
-| [invariant-hunter](skills/invariant-hunter/SKILL.md) | Which valid input breaks this rule? | Static witness |
-| [rattle-bridge](skills/rattle-bridge/SKILL.md) | How would this Rust function look in Rattle? | Draft only |
-| [contract-generator](skills/contract-generator/SKILL.md) | What should callers and the function guarantee? | Draft |
-| [proof-reviewer](skills/proof-reviewer/SKILL.md) | Could a wrong implementation satisfy the contract? | Counterexample |
-| [proof-diff](skills/proof-diff/SKILL.md) | What did a caller lose between revisions? | Weaker guarantee |
-| [verification-map](skills/verification-map/SKILL.md) | Which properties have supporting evidence? | Inventory |
-| [rattle-playground](skills/rattle-playground/SKILL.md) | Can this host run the checked example? | Prerequisites only |
-| [rattle-benchmark](skills/rattle-benchmark/SKILL.md) | How do two matched programs perform? | Prerequisites only |
+In our [pagination example](examples/pages.ts), the implementation adds an empty page whenever the record count divides evenly by the page size. It failed **79 of 186** inputs. The corrected control passed all 186. Both a plain Codex prompt and Invariant Hunter found the same smallest failure in a paired trial.
 
-**Activation.** The installed profiles disable implicit selection in [Codex](https://learn.chatgpt.com/docs/build-skills) and [Claude Code](https://code.claude.com/docs/en/skills). No hooks, servers or background jobs. A plain Scout request ends with a recommendation, even for a good candidate.
+The [example collection](examples/README.md) also includes a Rust cursor, a Python interval merger and a Go queue. [Reproduce the results](docs/testing.md) or inspect the [measurements](docs/measurements.json) and [agent trials](docs/results.md).
 
-**Combining steps.** Ask for the work in one request or choose a next step after reading the advice. A combined request uses procedures bundled with the selected skill. It does not recursively call other commands. State any exclusions in plain language.
+## What works today
 
-```text
-$rattle-bridge Draft a port of take in limit.rs. Check the business rule statically.
-Skip Proof Reviewer. Leave the original unchanged.
-```
+The installation tests cover both clients. Live trials ran in Codex CLI. Claude Code authentication was unavailable. The Rattle compiler, proof checker and native performance comparison remain untested here. See [current coverage](docs/STATUS.md).
 
-## A reproducible experiment
+Rattle is a research preview. Use trusted examples and a disposable workspace. Read [the safety notes](SECURITY.md) and [upstream assumptions](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md) before relying on a result.
 
-The [pagination example](examples/pages.ts) uses `floor(n / k) + 1`. It adds a page to every exact multiple of the page size, including an empty collection. For each size from 1 to 6, an independent loop counted pages for 0 through 30 records.
+## Contributing
 
-<img src="./assets/readme/pages.svg" width="100%" alt="Incorrect results for page sizes 1 to 6 were 31, 16, 11, 8, 7 and 6 out of 31 each. All controls had zero errors.">
+Can you make a bad implementation pass a plausible contract? [Contribute a small example](CONTRIBUTING.md) with the rule, a witness and a corrected control. See the [roadmap](ROADMAP.md) for open experiments.
 
-The candidate missed **79 of 186** inputs. The control using `ceil(n / k)` missed **0 of 186**. The six error counts were 31, 16, 11, 8, 7 and 6. These counts measure the example programs. In one paired review, both the plain prompt and Invariant Hunter found the same minimal failure, `pages(0, 1) = 1`. That trial establishes no advantage for either approach.
+## License
 
-[Raw counts](docs/measurements.json) · [Methods and trial results](docs/results.md) · [Figure source](tools/figure.py) · [CI checks](.github/workflows/check.yml)
-
-## What has been checked
-
-- **Packages** — installation, explicit-only metadata, local links and removal tested for both clients. Live trials ran in Codex CLI. Claude Code authentication was unavailable. Desktop interaction remains untested.
-- **Programs** — four independent examples with seeded defects and corrected controls. The [test suite](tests/test_packages.py) also checks contract witnesses and rejects a mismatched benchmark pair.
-- **Rattle** — experimental. The test host lacked a compatible runtime. The Rattle drafts have no compiler or proof result. No Rust versus Rattle timings are claimed.
-
-For the local suite use Python 3.10+, Node 24, Rust 2021 edition support and Go 1.21+. Run from the repository root.
-
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install PyYAML==6.0.3
-.venv/bin/python -m unittest discover -s tests -v
-python3 tests/corpus.py
-```
-
-## Trust and limits
-
-Use trusted code only. Skills guide an agent and inherit the client’s permissions. A temporary directory cannot contain hostile code. Keep execution sandboxed. Treat proposed requirements as drafts until an owner confirms them. Only matching checker evidence can support a claim about a specific proof. Read the [Rattle threat model](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md) before interpreting results.
-
-Independent community project. [MIT license](LICENSE).
+[MIT](LICENSE). Independent community project. The README layout takes inspiration from [Go Anything](https://github.com/boracomet/go-anything).

@@ -32,4 +32,3 @@ jobs:
           done
       - run: python tests/corpus.py > "$RUNNER_TEMP/observed.json"
       - run: diff -u docs/measurements.json "$RUNNER_TEMP/observed.json"
-      - run: python tools/figure.py && git diff --exit-code -- assets/readme

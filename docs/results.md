@@ -25,11 +25,9 @@ Local tools were Node 24.17.0, rustc 1.96.0, Go 1.26.5 and Python 3.14.7 on macO
 ```sh
 python3 tests/corpus.py > observed.json
 diff -u docs/measurements.json observed.json
-python3 tools/figure.py
-git diff --exit-code -- assets/readme
 ```
 
-The first command compiles in a temporary directory. The last two regenerate the figure from the [recorded measurements](measurements.json) and check for drift.
+The first command compiles in a temporary directory. The second compares the output with the [recorded measurements](measurements.json).
 
 ## Agent trials
 

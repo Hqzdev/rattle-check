@@ -60,14 +60,4 @@ Give absolute paths to both binaries and a fixed input file. For deterministic s
 
 Try `$rattle-scout Assess take in limit.rs, then draft an educational port, check its behavior statically and review the contract. No compilation.` A user asking for that exercise can still receive a keep recommendation. For a conditional port, say `only port if justified`. To omit a stage, say `skip Proof Reviewer` or `do not run tests`. A decision about a production migration remains yours.
 
-## Installation options
-
-Run the [quick install](../README.md#install) from the project root. Use `-g` instead of `-p` to install globally. Specify `-a claude-code` for Claude Code alone. For an interactive choice of commands and clients, use `npx skills add Hqzdev/rattle-skills`. List installed packages with `npx skills list`. Use `npx skills remove` to select packages for removal. Keep the scope consistent.
-
-For an offline install from a local checkout, use Python 3.10+ with the standard library. Run the following in the checkout, selecting an existing project directory.
-
-```sh
-python3 install.py both /path/to/project
-```
-
-Choose `codex`, `claude` or `both`. Append skill names to select a subset. To uninstall, repeat the same Python command with `--remove` using the same checkout version. This installer refuses to overwrite existing directories or delete modified packages. Use the same installer throughout a project.
+[Installation and removal](install.md) · [All exercises](../demo/README.md)
